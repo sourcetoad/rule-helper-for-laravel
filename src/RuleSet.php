@@ -890,6 +890,16 @@ class RuleSet implements Arrayable, IteratorAggregate
     }
 
     /**
+     * The field under validation must be a PHP integer.
+     *
+     * @link https://laravel.com/docs/13.x/validation#rule-integer
+     */
+    public function integerStrict(): self
+    {
+        return $this->rule(Rule::integerStrict());
+    }
+
+    /**
      * The field under validation must be an IP address.
      *
      * @link https://laravel.com/docs/13.x/validation#rule-ip
