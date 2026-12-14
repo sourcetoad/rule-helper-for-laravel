@@ -10,8 +10,19 @@ use Brick\Math\BigNumber;
 use Closure;
 use DateTimeInterface;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Fluent;
+use Illuminate\Validation\Rules\Date;
+use Illuminate\Validation\Rules\Dimensions;
+use Illuminate\Validation\Rules\Email;
+use Illuminate\Validation\Rules\Enum;
+use Illuminate\Validation\Rules\Exists;
+use Illuminate\Validation\Rules\File;
+use Illuminate\Validation\Rules\ImageFile;
+use Illuminate\Validation\Rules\Numeric;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\Rules\RequiredIf;
+use Illuminate\Validation\Rules\StringRule;
+use Illuminate\Validation\Rules\Unique;
 use IteratorAggregate;
 use UnitEnum;
 
@@ -377,7 +388,7 @@ class RuleSet implements Arrayable, IteratorAggregate
      * The field under validation must be a valid, non-relative date according to the *strtotime* PHP function.
      *
      * @link https://laravel.com/docs/13.x/validation#rule-date
-     * @param ?callable(\Illuminate\Validation\Rules\Date): (\Illuminate\Validation\Rules\Date|void) $modifier
+     * @param ?callable(Date): (Date|void) $modifier
      */
     public function date(?callable $modifier = null): self
     {
@@ -418,7 +429,7 @@ class RuleSet implements Arrayable, IteratorAggregate
      *
      * @link https://laravel.com/docs/13.x/validation#rule-date
      * @link https://www.php.net/manual/en/datetime.format.php
-     * @param ?callable(\Illuminate\Validation\Rules\Date): (\Illuminate\Validation\Rules\Date|void) $modifier
+     * @param ?callable(Date): (Date|void) $modifier
      */
     public function dateTime(?callable $modifier = null): self
     {
@@ -502,11 +513,11 @@ class RuleSet implements Arrayable, IteratorAggregate
      * like *3/2* or a float like *1.5*.
      *
      * If you would like to fluently define the rule, you may use {@see Rule::dimensions} with {@see RuleSet::rule} or
-     * pass a callback which accepts a {@see \Illuminate\Validation\Rules\Dimensions} instance.
+     * pass a callback which accepts a {@see Dimensions} instance.
      *
      * @link https://laravel.com/docs/13.x/validation#rule-dimensions
      * @param array<string, int|float|string> $constraints
-     * @param ?callable(\Illuminate\Validation\Rules\Dimensions): (\Illuminate\Validation\Rules\Dimensions|void) $modifier
+     * @param ?callable(Dimensions): (Dimensions|void) $modifier
      */
     public function dimensions(array $constraints = [], ?callable $modifier = null): self
     {
@@ -590,7 +601,7 @@ class RuleSet implements Arrayable, IteratorAggregate
      * The field under validation must be formatted as an email address.
      *
      * @link https://laravel.com/docs/13.x/validation#rule-email
-     * @param ?callable(\Illuminate\Validation\Rules\Email): (\Illuminate\Validation\Rules\Email|void) $modifier
+     * @param ?callable(Email): (Email|void) $modifier
      */
     public function email(?callable $modifier = null): self
     {
@@ -632,11 +643,11 @@ class RuleSet implements Arrayable, IteratorAggregate
      * The Enum rule's *only* and *except* methods may be used to limit which enum cases should be considered valid.
      *
      * If you would like to fluently define the rule, you may use {@see Rule::enum} with {@see RuleSet::rule} or
-     * pass a callback which accepts a {@see \Illuminate\Validation\Rules\Enum} instance.
+     * pass a callback which accepts a {@see Enum} instance.
      *
      * @link https://laravel.com/docs/13.x/validation#rule-enum
      * @param class-string $type
-     * @param ?callable(\Illuminate\Validation\Rules\Enum): (\Illuminate\Validation\Rules\Enum|void) $modifier
+     * @param ?callable(Enum): (Enum|void) $modifier
      */
     public function enum(string $type, ?callable $modifier = null): self
     {
@@ -729,10 +740,10 @@ class RuleSet implements Arrayable, IteratorAggregate
      * determine the table name.
      *
      * If you would like to customize the query executed by the validation rule, you may use {@see Rule::exists} with
-     * {@see RuleSet::rule} or pass a callback which accepts an {@see \Illuminate\Validation\Rules\Exists} instance.
+     * {@see RuleSet::rule} or pass a callback which accepts an {@see Exists} instance.
      *
      * @link https://laravel.com/docs/13.x/validation#rule-exists
-     * @param ?callable(\Illuminate\Validation\Rules\Exists): (\Illuminate\Validation\Rules\Exists|void) $modifier
+     * @param ?callable(Exists): (Exists|void) $modifier
      */
     public function exists(string $table, string $column = 'NULL', ?callable $modifier = null): self
     {
@@ -763,7 +774,7 @@ class RuleSet implements Arrayable, IteratorAggregate
      * The field under validation must be a successfully uploaded file.
      *
      * @link https://laravel.com/docs/13.x/validation#rule-file
-     * @param ?callable(\Illuminate\Validation\Rules\File): (\Illuminate\Validation\Rules\File|void) $modifier
+     * @param ?callable(File): (File|void) $modifier
      */
     public function file(?callable $modifier = null): self
     {
@@ -828,7 +839,7 @@ class RuleSet implements Arrayable, IteratorAggregate
      *          allow SVG files, *allowSvg* may be set to true.
      *
      * @link https://laravel.com/docs/13.x/validation#rule-image
-     * @param ?callable(\Illuminate\Validation\Rules\ImageFile): (\Illuminate\Validation\Rules\ImageFile|void) $modifier
+     * @param ?callable(ImageFile): (ImageFile|void) $modifier
      */
     public function image(?callable $modifier = null, bool $allowSvg = false): self
     {
@@ -1161,7 +1172,7 @@ class RuleSet implements Arrayable, IteratorAggregate
      *
      * @link https://laravel.com/docs/13.x/validation#rule-numeric
      * @link https://www.php.net/manual/en/function.is-numeric.php
-     * @param ?callable(\Illuminate\Validation\Rules\Numeric): (\Illuminate\Validation\Rules\Numeric|void) $modifier
+     * @param ?callable(Numeric): (Numeric|void) $modifier
      */
     public function numeric(?callable $modifier = null): self
     {
@@ -1193,7 +1204,7 @@ class RuleSet implements Arrayable, IteratorAggregate
      * use {@see Rule::password} with {@see RuleSet::rule}, or pass a callback which accepts a {@see Password} instance.
      *
      * @link https://laravel.com/docs/13.x/validation#validating-passwords
-     * @param ?callable(\Illuminate\Validation\Rules\Password): (\Illuminate\Validation\Rules\Password|void) $modifier
+     * @param ?callable(Password): (Password|void) $modifier
      */
     public function password(?int $size = null, ?callable $modifier = null): self
     {
@@ -1552,7 +1563,7 @@ class RuleSet implements Arrayable, IteratorAggregate
      * assign the {@see RuleSet::nullable} rule to the field.
      *
      * @link https://laravel.com/docs/13.x/validation#rule-string
-     * @param ?callable(\Illuminate\Validation\Rules\StringRule): (\Illuminate\Validation\Rules\StringRule|void) $modifier
+     * @param ?callable(StringRule): (StringRule|void) $modifier
      */
     public function string(?callable $modifier = null): self
     {
@@ -1602,14 +1613,14 @@ class RuleSet implements Arrayable, IteratorAggregate
      * determine the table name.
      *
      * If you would like to customize the query executed by the validation rule, you may use {@see Rule::unique} with
-     * {@see RuleSet::rule} or pass a callback which accepts a {@see \Illuminate\Validation\Rules\Unique} instance.
+     * {@see RuleSet::rule} or pass a callback which accepts a {@see Unique} instance.
      *
      * Warning: You should never pass any user controlled request input into the *ignore* method. Instead, you should
      *          only pass a system generated unique ID such as an auto-incrementing ID or UUID from an Eloquent model
      *          instance. Otherwise, your application will be vulnerable to an SQL injection attack.
      *
      * @link https://laravel.com/docs/13.x/validation#rule-unique
-     * @param ?callable(\Illuminate\Validation\Rules\Unique): (\Illuminate\Validation\Rules\Unique|void) $modifier
+     * @param ?callable(Unique): (Unique|void) $modifier
      */
     public function unique(string $table, string $column = 'NULL', ?callable $modifier = null): self
     {
@@ -1625,7 +1636,7 @@ class RuleSet implements Arrayable, IteratorAggregate
     /**
      * Create a new conditional rule set applied when the *condition* is false.
      *
-     * @param bool|callable(\Illuminate\Support\Fluent<array-key, mixed>): bool $condition
+     * @param bool|callable(Fluent<array-key, mixed>): bool $condition
      * @param array<array-key, RuleType>|string|RuleSet $rules
      * @param array<array-key, RuleType>|string|RuleSet $defaultRules
      */
@@ -1670,7 +1681,7 @@ class RuleSet implements Arrayable, IteratorAggregate
     /**
      * Create a new conditional rule set.
      *
-     * @param bool|callable(\Illuminate\Support\Fluent<array-key, mixed>): bool $condition
+     * @param bool|callable(Fluent<array-key, mixed>): bool $condition
      * @param array<array-key, RuleType>|string|RuleSet $rules
      * @param array<array-key, RuleType>|string|RuleSet $defaultRules
      */
