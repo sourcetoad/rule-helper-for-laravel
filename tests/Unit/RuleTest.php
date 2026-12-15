@@ -1653,6 +1653,36 @@ class RuleTest extends TestCase
                 'rules' => fn() => RuleSet::create()->integer(),
                 'fails' => true,
             ],
+            'integerStrict positive integer' => [
+                'data' => 123,
+                'rules' => fn() => RuleSet::create()->integerStrict(),
+                'fails' => false,
+            ],
+            'integerStrict zero' => [
+                'data' => 0,
+                'rules' => fn() => RuleSet::create()->integerStrict(),
+                'fails' => false,
+            ],
+            'integerStrict negative integer' => [
+                'data' => -5,
+                'rules' => fn() => RuleSet::create()->integerStrict(),
+                'fails' => false,
+            ],
+            'integerStrict numeric string' => [
+                'data' => '123',
+                'rules' => fn() => RuleSet::create()->integerStrict(),
+                'fails' => true,
+            ],
+            'integerStrict float' => [
+                'data' => 12.5,
+                'rules' => fn() => RuleSet::create()->integerStrict(),
+                'fails' => true,
+            ],
+            'integerStrict boolean' => [
+                'data' => true,
+                'rules' => fn() => RuleSet::create()->integerStrict(),
+                'fails' => true,
+            ],
             'ip valid' => [
                 'data' => [
                     'field-a' => '127.0.0.1',

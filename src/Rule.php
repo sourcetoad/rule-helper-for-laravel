@@ -800,6 +800,16 @@ class Rule
     }
 
     /**
+     * The field under validation must be a PHP integer.
+     *
+     * @link https://laravel.com/docs/13.x/validation#rule-integer
+     */
+    public static function integerStrict(): string
+    {
+        return 'integer:strict';
+    }
+
+    /**
      * The field under validation must be an IP address.
      *
      * @link https://laravel.com/docs/13.x/validation#rule-ip
